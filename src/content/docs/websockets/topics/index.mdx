@@ -1,6 +1,6 @@
 ---
 title: Topics
-description: "A list of all available topics for the Astro Websocket Gateway"
+description: "WebSocket topics, subscription scopes and event formats for Astro"
 sidebar:
   label: Overview
   order: 0
@@ -16,9 +16,9 @@ keywords:
 
 import { Badge } from '@astrojs/starlight/components';
 
-This section provides documentation for the various topics available for subscription through the Astro Websocket Gateway.
+Subscribe with the topic name and a room. Most rooms use a channel ID. If the topic needs a scope, send a token with that scope for the channel. A token with the owner scope `*` satisfies all scope checks for its channel.
 
-Topics follow a dot-separated naming convention. Topics with no required scope are accessible to any authenticated token. The owner scope `*` grants access to all topics.
+For topics with no required scope, an explicit channel ID is enough. If you leave the room empty, Astro needs a token to select the channel. See [authentication](/websockets#authentication).
 
 :::note
 Unlinked topics are valid for subscription but are not yet documented. Topics marked <Badge text="Not published" variant="caution" /> are not currently published by the chatbot, so their availability is unverified.
@@ -37,7 +37,7 @@ Unlinked topics are valid for subscription but are not yet documented. Topics ma
 | Topic | Required Scope | Description |
 | --- | --- | --- |
 | [channel.activities](/websockets/topics/channel-activities) | `activities:read` | Channel activities like follows, subscriptions, and donations |
-| `channel.announcements` | `channel:read` | Channel announcement events |
+| `channel.announcements` | `channel:read` | Channel announcements with the text in `data.message` |
 | `channel.chatstats` | *(none)* | Chat statistics updates |
 | [channel.chat](/websockets/topics/channel-chat) | `overlays:read` | Chat messages and moderation events from every platform, in one format |
 | [channel.chat.message](/websockets/topics/channel-chat-message) | `overlays:read` | Individual chat messages, as the platform sent them |
@@ -46,8 +46,8 @@ Unlinked topics are valid for subscription but are not yet documented. Topics ma
 | [channel.contests](/websockets/topics/channel-contests) | *(none)* | Contest and prediction events |
 | [channel.giveaways](/websockets/topics/channel-giveaway) | *(none)* | Giveaway events |
 | [channel.songrequest](/websockets/topics/channel-songrequest) | `overlays:read` | Song request events |
-| `channel.loyalty.redemptions` | `store:read` | Loyalty store redemption events |
-| `channel.loyalty.items` | `store:read` | Loyalty store item updates |
+| [channel.loyalty.redemptions](/websockets/topics/channel-loyalty#redemptions) | `store:read` | Loyalty store redemptions |
+| [channel.loyalty.items](/websockets/topics/channel-loyalty#items) | `store:read` | Loyalty store item updates |
 
 ## Overlays
 
@@ -56,7 +56,9 @@ Unlinked topics are valid for subscription but are not yet documented. Topics ma
 | [channel.overlay.action](/websockets/topics/channel-overlay-action) | `overlays:read` | Overlay action events (pause, mute, skip, etc.) |
 | [channel.overlay.broadcast](/websockets/topics/channel-overlay-broadcast) | `overlays:broadcast` | Custom broadcast events targeting overlays |
 | [channel.overlay.update](/websockets/topics/channel-overlay-update) | `overlays:read` | Overlay update notifications |
-| `channel.kvstore.update` | `kvstore:read` | Key-value store update events |
+| [channel.kvstore.update](/websockets/topics/channel-kvstore-update) | `kvstore:read` | Key-value store changes |
+| [channel.widget.storage](/websockets/topics/channel-widget-storage) | `overlays:read` | Widget configuration and stored data changes |
+| [channel.widget.events](/websockets/topics/channel-widget-events) | `overlays:read` | Messages between widget instances |
 
 ## Chatbot
 

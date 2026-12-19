@@ -18,6 +18,8 @@ This topic carries contest and prediction events: state changes, vote/bet update
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | `room` | `string` | Channel ID |
+| `data.channelId` | `string` | Channel ID, also present in `room` |
+| `data.contestId` | `string` | Contest ID. Check it before applying an update to a contest. |
 | `data.event` | `string` | Event type: `update`, `state`, or `winner` |
 | `data.payload` | `object` | Event-specific payload data |
 
@@ -31,13 +33,17 @@ This topic carries contest and prediction events: state changes, vote/bet update
     "topic": "channel.contests",
     "room": "577c0455f9a31ea72a36b2b3",
     "data": {
+        "channelId": "577c0455f9a31ea72a36b2b3",
+        "contestId": "507f1f77bcf86cd799439011",
         "event": "state",
-        "payload": {}
+        "payload": { "state": "closed" }
     }
 }
 ```
 
 ## Events
+
+The examples below show the contents of `data`. All three events include the channel and contest IDs.
 
 | Event | Description |
 | ----- | ----------- |
@@ -51,6 +57,8 @@ Sent when a user places a vote or bet on a contest option.
 
 ```json
 {
+    "channelId": "577c0455f9a31ea72a36b2b3",
+    "contestId": "507f1f77bcf86cd799439011",
     "event": "update",
     "payload": {
         "optionId": "507f1f77bcf86cd799439011",
@@ -72,6 +80,8 @@ Sent when the contest state changes.
 
 ```json
 {
+    "channelId": "577c0455f9a31ea72a36b2b3",
+    "contestId": "507f1f77bcf86cd799439011",
     "event": "state",
     "payload": {
         "state": "running",
@@ -83,7 +93,7 @@ Sent when the contest state changes.
 | Parameter | Type | Description |
 | --------- | ---- | ----------- |
 | `state` | `string` | New state: `created`, `running`, `ended`, `completed`, `refunded`, or `closed` |
-| `contestId` | `string` | Contest ID (only present on start) |
+| `contestId` | `string` | Start events also include this ID inside `payload`. Use `data.contestId` for every event. |
 
 ### winner
 
@@ -91,6 +101,8 @@ Sent when a winner is selected.
 
 ```json
 {
+    "channelId": "577c0455f9a31ea72a36b2b3",
+    "contestId": "507f1f77bcf86cd799439011",
     "event": "winner",
     "payload": {
         "winnerId": "507f1f77bcf86cd799439011"

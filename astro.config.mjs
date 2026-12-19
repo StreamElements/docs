@@ -383,6 +383,7 @@ export default defineConfig({
                         'websockets/topics/channel-contests',
                         'websockets/topics/channel-giveaway',
                         'websockets/topics/channel-songrequest',
+                        'websockets/topics/channel-loyalty',
                       ],
                     },
                     {
@@ -392,6 +393,9 @@ export default defineConfig({
                         'websockets/topics/channel-overlay-action',
                         'websockets/topics/channel-overlay-broadcast',
                         'websockets/topics/channel-overlay-update',
+                        'websockets/topics/channel-kvstore-update',
+                        'websockets/topics/channel-widget-storage',
+                        'websockets/topics/channel-widget-events',
                       ],
                     },
                     {

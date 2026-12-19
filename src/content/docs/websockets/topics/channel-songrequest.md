@@ -48,6 +48,28 @@ This topic carries every songrequest event: player controls, queue changes, hist
 | `play` | Song resumed |
 | `pause` | Song paused |
 | `volume` | Volume changed |
+| `player.update` | The channel's current player state changed |
+
+#### player.update
+
+This event carries the current player state. After a reconnect, fetch the current state from `GET /kappa/v2/songrequest/{channel}/player`. A position belongs to the song named by `songId`. Ignore a seek for a different song and an update older than the state you already have.
+
+```json
+{
+    "event": "player.update",
+    "payload": {
+        "songId": "507f1f77bcf86cd799439011",
+        "deviceId": "studio-dock",
+        "output": "dock",
+        "state": "playing",
+        "volume": 75,
+        "position": 42.5,
+        "at": "2026-10-21T13:00:00.000Z"
+    }
+}
+```
+
+`position` is in seconds. `output` is `dock`, `stream` or `streamNoVideo`. The player can omit `state` and `volume`. The song ID, device ID and update time can be `null`.
 
 #### volume
 
