@@ -20,7 +20,7 @@ This topic carries the full giveaway lifecycle: starting, entries, winner select
 | `data.giveawayId` | `string` | Giveaway ID (ObjectID hex) |
 | `data.event` | `string` | Event type |
 | `data.state` | `string` | Current giveaway state |
-| `data.data` | `object` | Event-specific payload data |
+| `data.data` | `object` | Event-specific data, omitted when the event has no payload |
 
 ### State Values
 
@@ -72,8 +72,7 @@ Giveaway started accepting entries.
     "channelId": "5ad23dcc18fff500d78c5348",
     "giveawayId": "67cf4296216c6ff883878c0a",
     "event": "start",
-    "state": "running",
-    "data": null
+    "state": "running"
 }
 ```
 
@@ -167,8 +166,7 @@ Giveaway closed.
     "channelId": "5ad23dcc18fff500d78c5348",
     "giveawayId": "67cf4296216c6ff883878c0a",
     "event": "close",
-    "state": "closed",
-    "data": null
+    "state": "closed"
 }
 ```
 
@@ -181,8 +179,7 @@ Entire giveaway refunded.
     "channelId": "5ad23dcc18fff500d78c5348",
     "giveawayId": "67cf4296216c6ff883878c0a",
     "event": "refund",
-    "state": "refunded",
-    "data": null
+    "state": "refunded"
 }
 ```
 

@@ -31,6 +31,14 @@ The `channel.overlay.action` topic provides real-time updates when actions are p
 | `playNext` | Play the next item in the queue |
 | `emptyHypeCup` | Empty the Hype Cup |
 | `reload` | Reload the overlay |
+| `resetBitBoss` | Reset Bit Boss |
+| `resetRaidBitBoss` | Reset Raid Bit Boss |
+| `straightBitBucketCup` | Straighten the cup |
+| `reloadBitBucketCup` | Reload the cup |
+| `kappagenEmotesplosion` | Trigger KappaGen. The action can include `emotes`, `count` and `raw`. |
+| `overlayWidgetButton` | Trigger a widget button with its `field` and `value`. |
+
+Actions come from the overlay API. For custom events targeted at an overlay, see [Overlay Broadcast](/websockets/topics/channel-overlay-broadcast). Send commands through the API and use Astro to listen for the results.
 
 ## Example
 

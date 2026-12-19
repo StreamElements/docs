@@ -21,7 +21,7 @@ Astro is StreamElements' dedicated websocket gateway. It employs a publish-subsc
   />
   <LinkCard
     title="Topics"
-    description="All available topics and their payload schemas."
+    description="Topic names, required scopes and examples."
     href="/websockets/topics"
   />
 </CardGrid>
@@ -46,7 +46,7 @@ If the connection rate limit is exceeded, it responds with **429 Too Many Reques
 
 ## Authentication
 
-Subscribing to a topic requires a token, passed as `data.token` together with its `data.token_type`:
+For a topic with a required scope, send `data.token` and `data.token_type`. For an unscoped topic such as `channel.contests` or `channel.giveaways`, you can omit both if you supply a channel ID in `data.room`. If you omit the room, Astro uses the token to identify the channel. User topics use the authenticated user's ID.
 
 | `token_type` | What it is                                          | Where to get it                                                                                                                              |
 | ------------ | --------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -123,9 +123,9 @@ The following parameters are used in a client-to-server request:
 | `type`            | `string` | Yes               | Defines the type of request. Valid options are `subscribe` and `unsubscribe`.                                                   |
 | `nonce`           | `string` | No                | A unique identifier for the request. Echoed back in the response.                                                               |
 | `data.topic`      | `string` | Yes               | The topic to subscribe to.                                                                                                      |
-| `data.room`       | `string` | No                | The room/channel to subscribe to. Defaults to `""` (global). For `unsubscribe`, if omitted or empty, unsubscribes from all rooms for the topic. |
-| `data.token`      | `string` | For `subscribe`   | The token used to authenticate the request.                                                                                     |
-| `data.token_type` | `string` | For `subscribe`   | Specifies the type of token. Valid options are `jwt`, `oauth2`, and `apikey`.                                                   |
+| `data.room` | `string` | No | The room ID. Omit it on a channel subscription to use the channel from the token. On unsubscribe, an empty or omitted room removes all rooms for the topic. |
+| `data.token` | `string` | Conditional | Required for scoped subscriptions and for resolving the room from the token. |
+| `data.token_type` | `string` | With a token | One of `jwt`, `oauth2` or `apikey`. |
 
 Only text frames are accepted. Binary frames are ignored.
 
